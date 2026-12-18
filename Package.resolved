@@ -1,0 +1,15 @@
+{
+  "originHash" : "3bbbf57eb68071d17b80499d680ccc1d2516e33b32149de3c7af05a24f0b4e1b",
+  "pins" : [
+    {
+      "identity" : "codepages",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hughbe/CodePages",
+      "state" : {
+        "revision" : "6bc86994123ad0b91affd327463ab83c9674a9d8",
+        "version" : "1.0.2"
+      }
+    }
+  ],
+  "version" : 3
+}
