@@ -281,7 +281,10 @@ extension VCardProperty {
 
     /// A property whose value is data, such as `PHOTO`, in base64.
     ///
-    /// - Parameter type: The kind of image, such as "JPEG" or "PNG".
+    /// - Parameters:
+    ///   - name: The property's name, such as `PHOTO`.
+    ///   - data: The data to write.
+    ///   - type: The kind of image, such as "JPEG" or "PNG".
     public init(name: String, data: Data, type: String? = nil) {
         self.init(name: name, parameters: [VCardParameter(name: "ENCODING", values: ["b"])] + (type.map { [VCardParameter(name: "TYPE", values: [$0])] } ?? []),
                   value: data.base64EncodedString())
