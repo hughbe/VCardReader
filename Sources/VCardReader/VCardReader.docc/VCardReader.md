@@ -1,6 +1,6 @@
 # ``VCardReader``
 
-Read vCards: .vcf files and the contacts sent by email.
+Read and write vCards: .vcf files and the contacts sent by email.
 
 ## Overview
 
@@ -12,6 +12,8 @@ print(card.displayName ?? "", card.emails.map(\.address), card.telephones.map(\.
 ```
 
 Outlook's vCard 2.1, with its quoted-printable values in other character sets and its parameters written without names, reads the same way as the vCard 3.0 that Apple's Contacts writes.
+
+``VCard/data()`` writes a card, either one that was read or one made with ``VCard/init(formattedName:name:productID:properties:)``.
 
 ## Topics
 

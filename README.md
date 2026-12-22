@@ -1,6 +1,6 @@
 # VCardReader
 
-A Swift reader for vCards: .vcf files, and the `text/vcard` and `text/x-vcard` parts of email. It reads vCard 2.1, which Outlook writes, vCard 3.0 ([RFC 2426](https://www.rfc-editor.org/rfc/rfc2426)), which Apple's Contacts writes, and vCard 4.0 ([RFC 6350](https://www.rfc-editor.org/rfc/rfc6350)).
+A Swift reader and writer for vCards: .vcf files, and the `text/vcard` and `text/x-vcard` parts of email. It reads vCard 2.1, which Outlook writes, vCard 3.0 ([RFC 2426](https://www.rfc-editor.org/rfc/rfc2426)), which Apple's Contacts writes, and vCard 4.0 ([RFC 6350](https://www.rfc-editor.org/rfc/rfc6350)).
 
 It reads every property as written, and gives typed values for the parts of a contact that a mail or address book program shows. It builds on Apple platforms and Linux, and depends only on Foundation and [CodePages](https://github.com/hughbe/CodePages).
 
@@ -42,6 +42,21 @@ card.properties(named: "TEL").map { $0.parameter("TYPE") }
 
 `VCardProperty.text` undoes quoted-printable encoding and the escaping vCard gives text values. `components` splits a structured value such as `N` or `ADR` at its semicolons, and `data` decodes a base64 value or a `data:` URL. Parameter values have their quotes removed and RFC 6868's `^n`, `^'` and `^^` escapes undone.
 
+### Writing
+
+`VCard.data()` writes a card as a .vcf file, and `VCard.data(of:)` writes several as one file. Every property is written, so a card that was read can be changed and written back in its own version. A new card is written as vCard 3.0, which Outlook, Apple's Contacts and Google Contacts all read. The typed values can be made into properties, which does the escaping:
+
+```swift
+let card = VCard(formattedName: "Bob Okafor", name: VCardName(familyName: "Okafor", givenName: "Bob"), properties: [
+    VCardProperty(VCardOrganization(name: "Contoso", units: ["Finance"])),
+    VCardProperty(VCardEmail(address: "bob@contoso.example", types: ["INTERNET"])),
+    VCardProperty(VCardTelephone(number: "+44 20 7946 0000", types: ["WORK", "VOICE"])),
+    VCardProperty(name: "NOTE", text: "Prefers email."),
+    VCardProperty(name: "PHOTO", data: photo, type: "JPEG"),
+])
+let data = card.data()
+```
+
 ### Differences between versions
 
 - vCard 2.1 writes some parameters as a value alone, such as `TEL;WORK;VOICE:`. These are read as `TYPE=WORK` and `TYPE=VOICE`, and `QUOTED-PRINTABLE`, `BASE64`, `8BIT` and `7BIT` as `ENCODING`.
@@ -69,6 +84,5 @@ VCARD_BENCHMARK=1 swift test -c release --filter BenchmarkTests
 
 ## What it doesn't do
 
-- It doesn't write vCards.
 - It doesn't read the card of a vCard 2.1 `AGENT` written inside another card.
 - It doesn't format addresses for each country. `VCardAddress.lines` puts the parts in one common order, and the parts are there for a program that formats them.
